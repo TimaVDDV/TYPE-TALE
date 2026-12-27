@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050609">
+<title>AFTERHOURS — a place to write</title>
+<style>
+:root{--bg:#050609;--ink:#dce2ee;--muted:#68748c;--blue:#8fb0ff;--line:#273247;--mono:"Courier New",Courier,monospace}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink)}
+body{font-family:var(--mono);overflow-x:hidden}button,input,select{font:inherit}button{cursor:pointer}
+.ambient{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 420px 310px at 50% 44%,#1d3c7824,transparent 72%),radial-gradient(ellipse 700px 420px at 50% 100%,#14234a18,transparent 70%)}
+header{height:62px;position:fixed;z-index:5;top:0;left:0;right:0;padding:0 25px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#050609f2,#050609a8,transparent)}
+.brand{font-size:11px;letter-spacing:4px;color:#7d8aa2}.brand b{font-weight:400;color:#e0e7f5}
+.actions{display:flex;align-items:center;gap:8px}.save{font-size:10px;color:#65728b;margin-right:10px}
+button{color:#9ba8c0;background:transparent;border:1px solid #222b3b;padding:8px 11px;border-radius:3px;font-size:10px;letter-spacing:1px}
+button:hover{color:#e4ebfa;border-color:#637eae;background:#101725}
+button.primary{color:#dce7ff;border-color:#526d9e;background:#18233a}
+main{position:relative;z-index:1;width:min(900px,calc(100% - 38px));margin:0 auto;padding:15vh 0 100px}
+.intro{text-align:center;margin-bottom:12vh}
+.eyebrow{font-size:9px;letter-spacing:4px;color:#56637c;margin-bottom:24px}
+.prompt{font:17px/1.7 var(--mono);letter-spacing:.4px;color:#cbd3e4;max-width:520px;margin:auto}
+.prompt span{color:#809acb}
+.manuscript{width:min(690px,100%);margin:auto}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px;color:#526078;font-size:9px;letter-spacing:2px}
+.title{width:100%;border:0;outline:0;background:transparent;color:#dce3f2;text-align:center;font:18px var(--mono);letter-spacing:1px;margin:0 0 12px}
+.subtitle{display:block;width:100%;border:0;outline:0;background:transparent;color:#71809c;text-align:center;font:italic 11px var(--mono);margin:0 0 50px}
+#editor{min-height:390px;outline:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#cbd3e2;font:14px/2.05 var(--mono);letter-spacing:.15px;caret-color:#9ab8ff}
+#editor:empty:before{content:"Dear diary,\A\A";white-space:pre;color:#56627a}
+#editor:focus{caret-color:#a8c3ff}
+.rail-wrap{width:100%;margin:48px auto 0;position:relative;padding:12px 0}
+.rail{height:1px;background:linear-gradient(90deg,#273247,#52627f,#273247);position:relative;box-shadow:0 0 10px #4767a322}
+.beam{position:absolute;top:50%;left:0;width:23px;height:5px;border-radius:8px;transform:translate(-50%,-50%);background:#8db1ff;box-shadow:0 0 7px 2px #739cffaa,0 0 24px 7px #416fff66;transition:left .12s ease-out;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{filter:brightness(.8);box-shadow:0 0 6px 1px #739cff88,0 0 17px 5px #416fff44}50%{filter:brightness(1.4);box-shadow:0 0 9px 3px #9bbaff,0 0 29px 9px #416fff88}}
+.rail-labels{display:flex;justify-content:space-between;color:#46536d;font-size:9px;margin-top:15px}
+.footer{width:min(690px,100%);margin:60px auto 0;display:flex;justify-content:space-between;color:#53617a;font-size:9px;letter-spacing:1px}
+.panel{position:fixed;z-index:7;right:18px;top:74px;width:230px;background:#0a0e16f5;border:1px solid #202a3b;padding:16px;box-shadow:0 15px 50px #0009;backdrop-filter:blur(12px)}
+.panel h3{font-size:9px;letter-spacing:2px;color:#7d8ca8;font-weight:400;margin:0 0 14px}
+.panel label{display:block;font-size:9px;color:#65728b;margin:12px 0 6px}
+.panel select,.panel input{width:100%;background:#080b11;border:1px solid #273247;color:#bac6dd;padding:8px;font-size:10px;border-radius:2px}
+.panel .row{display:flex;gap:7px;margin-top:13px}.panel .row button{flex:1}
+.panel p{font-size:9px;line-height:1.7;color:#596780}
+.hidden{display:none!important}
+#notice{position:fixed;z-index:20;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 15px;background:#111a2a;border:1px solid #334b70;color:#dce7ff;font-size:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+#notice.show{opacity:1}
+@media(max-width:700px){header{padding:0 13px}.brand{font-size:9px;letter-spacing:2px}.actions{gap:4px}.actions button{padding:7px 8px;font-size:9px}.save{display:none}main{padding-top:17vh}.intro{margin-bottom:10vh}.prompt{font-size:14px}.panel{top:auto;bottom:14px;right:12px;width:min(250px,calc(100% - 24px));max-height:70vh;overflow:auto}#editor{min-height:360px;font-size:13px}.footer{margin-bottom:240px}}
+@media print{header,.panel,.rail-wrap,.footer,.ambient{display:none!important}body{background:white;color:black}main{padding:20px;width:100%}.prompt{display:none}#editor{color:black;min-height:0}}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<header>
+  <div class="brand">AFTER<span style="color:#8faeff">/</span><b>HOURS</b></div>
+  <div class="actions"><span class="save" id="saveState">● SAVED LOCALLY</span><button id="openDesk">WRITER'S DESK</button><button class="primary" id="exportQuick">EXPORT</button></div>
+</header>
+<main>
+  <section class="intro">
+    <div class="eyebrow">A PRIVATE PLACE FOR WORDS</div>
+    <p class="prompt">pov : you found the place<br>that made you <span>write again.</span></p>
+  </section>
+  <section class="manuscript">
+    <div class="meta"><span id="dateLabel">A NEW PAGE</span><span id="wordLabel">0 WORDS</span></div>
+    <input id="bookTitle" class="title" value="Dear diary." aria-label="Book title">
+    <input id="chapterTitle" class="subtitle" value="Today was a complete rollercoaster." aria-label="Chapter subtitle">
+    <div id="editor" contenteditable="true" spellcheck="true" aria-label="Start writing" role="textbox" aria-multiline="true"></div>
+    <div class="rail-wrap" aria-hidden="true"><div class="rail"><div class="beam" id="beam"></div></div><div class="rail-labels"><span id="charLabel">0 characters</span><span>KEEP GOING</span></div></div>
+  </section>
+  <div class="footer"><span>YOUR WORDS. YOUR PACE.</span><span id="chapterLabel">CHAPTER 01</span></div>
+</main>
+<aside class="panel hidden" id="desk">
+  <h3>THE WRITER'S DESK</h3>
+  <label for="font">TYPEFACE</label><select id="font"><option value="mono">Typewriter</option><option value="serif">Literary serif</option><option value="sans">Clean sans</option></select>
+  <label for="size">TEXT SIZE</label><select id="size"><option value="12">Small</option><option value="14" selected>Standard</option><option value="17">Large</option><option value="20">Extra large</option></select>
+  <label for="line">LINE SPACING</label><select id="line"><option value="1.7">Tight</option><option value="2.05" selected>Relaxed</option><option value="2.4">Wide</option></select>
+  <label for="chapter">CHAPTER</label><input id="chapter" value="01">
+  <div class="row"><button id="newPage">NEW PAGE</button><button id="print">PRINT / PDF</button></div>
+  <label>IMPORT WRITING</label><button id="import">CHOOSE A FILE</button><input class="hidden" id="file" type="file" accept=".txt,.md,.html,.json">
+  <label>EXPORT AS</label>
+  <div class="row"><button data-export="txt">TXT</button><button data-export="md">MD</button></div>
+  <div class="row"><button data-export="html">HTML</button><button data-export="json">JSON</button></div>
+  <p>Autosaves in this browser. Export a JSON backup to move your whole project to another device. Browser storage is finite, but the editor has no imposed word, character or page limit.</p>
+</aside>
+<div id="notice"></div>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id),KEY="afterhours-writing-v1";
+let data={title:"Dear diary.",subtitle:"Today was a complete rollercoaster.",text:"",chapter:"01"};
+let timer;
+function notify(s){$("notice").textContent=s;$("notice").classList.add("show");clearTimeout(notify.t);notify.t=setTimeout(()=>$("notice").classList.remove("show"),2200)}
+function sync(){data.title=$("bookTitle").value;data.subtitle=$("chapterTitle").value;data.text=$("editor").innerText;data.chapter=$("chapter").value;stats();$("saveState").textContent="● SAVING…";clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(data));$("saveState").textContent="● SAVED LOCALLY"}catch(e){$("saveState").textContent="● EXPORT BACKUP";notify("Browser storage is full — export a backup.")}},250)}
+function stats(){let t=$("editor").innerText,w=(t.trim().match(/\S+/g)||[]).length;$("wordLabel").textContent=w.toLocaleString()+" WORDS";$("charLabel").textContent=t.length.toLocaleString()+" characters";$("chapterLabel").textContent="CHAPTER "+String(data.chapter||"01").toUpperCase();let p=window.getSelection(),ratio=0;try{if(p&&p.rangeCount&&$("editor").contains(p.anchorNode)){let r=p.getRangeAt(0).cloneRange();r.selectNodeContents($("editor"));r.setEnd(p.anchorNode,p.anchorOffset);ratio=Math.min(1,r.toString().length/Math.max(1,t.length))}}catch(e){}$("beam").style.left=(t.length?Math.max(0,Math.min(100,ratio*100)):0)+"%"}
+function download(name,content,type){let b=new Blob([content],{type}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function exportAs(type){sync();let base=(data.title||"my-writing").replace(/[\\/:*?"<>|]+/g,"-").trim()||"my-writing",content,mime;
+if(type==="txt"){content=data.title+"\n"+data.subtitle+"\n\n"+data.text;mime="text/plain;charset=utf-8"}
+if(type==="md"){content="# "+data.title+"\n\n*"+data.subtitle+"*\n\n"+data.text;mime="text/markdown;charset=utf-8"}
+if(type==="html"){let esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));content="<!doctype html><meta charset=utf-8><title>"+esc(data.title)+"</title><h1>"+esc(data.title)+"</h1><p><em>"+esc(data.subtitle)+"</em></p><pre style='white-space:pre-wrap;font:16px/1.8 Georgia,serif'>"+esc(data.text)+"</pre>";mime="text/html;charset=utf-8"}
+if(type==="json"){content=JSON.stringify(data,null,2);mime="application/json;charset=utf-8"}
+download(base+"."+type,content,mime);notify("Exported "+type.toUpperCase())}
+$("editor").addEventListener("input",sync);$("editor").addEventListener("keyup",stats);$("editor").addEventListener("click",stats);$("bookTitle").oninput=sync;$("chapterTitle").oninput=sync;$("chapter").oninput=sync;
+$("openDesk").onclick=()=>$("desk").classList.toggle("hidden");
+$("exportQuick").onclick=()=>exportAs("txt");
+document.querySelectorAll("[data-export]").forEach(b=>b.onclick=()=>exportAs(b.dataset.export));
+$("font").onchange=e=>{$("editor").style.fontFamily=e.target.value==="mono"?"'Courier New',monospace":e.target.value==="serif"?"Georgia,serif":"Arial,sans-serif"};
+$("size").onchange=e=>$("editor").style.fontSize=e.target.value+"px";$("line").onchange=e=>$("editor").style.lineHeight=e.target.value;
+$("newPage").onclick=()=>{if($("editor").innerText.trim()&&!confirm("Start a new blank page? Export your current writing first if you want to keep a separate copy."))return;$("editor").innerText="";$("chapter").value=String(Number($("chapter").value)||1+1).padStart(2,"0");sync();$("editor").focus()};
+$("print").onclick=()=>window.print();
+$("import").onclick=()=>$("file").click();
+$("file").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let t=String(r.result||"");if(f.name.toLowerCase().endsWith(".json")){let o=JSON.parse(t);$("bookTitle").value=o.title||"Imported writing";$("chapterTitle").value=o.subtitle||"";$("chapter").value=o.chapter||"01";$("editor").innerText=o.text||""}else if(/\.html?$/i.test(f.name)){let d=new DOMParser().parseFromString(t,"text/html");$("editor").innerText=d.body.innerText||d.body.textContent||""}else $("editor").innerText=t;sync();notify("Imported. Keep writing.");}catch(err){notify("This file could not be imported.")}$("file").value=""};r.readAsText(f)};
+try{let saved=localStorage.getItem(KEY);if(saved){let o=JSON.parse(saved);data={...data,...o};$("bookTitle").value=data.title;$("chapterTitle").value=data.subtitle;$("editor").innerText=data.text;$("chapter").value=data.chapter}}catch(e){}
+$("dateLabel").textContent=new Intl.DateTimeFormat(undefined,{year:"numeric",month:"short",day:"2-digit"}).format(new Date()).toUpperCase();
+stats();window.addEventListener("beforeunload",()=>{try{sync();localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}});
+})();
+</script>
+</body></html>
